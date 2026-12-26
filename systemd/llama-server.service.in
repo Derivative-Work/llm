@@ -1,0 +1,13 @@
+# Rendered by setup.sh into ~/.config/systemd/user/llama-server.service (@LLM_HOME@ = this repo).
+[Unit]
+Description=llama.cpp router for local models (models.ini), 127.0.0.1:8080
+# Not enabled at boot: start by hand with `systemctl --user start llama-server`.
+# Stop it before YuE2/ComfyUI/Blender jobs on this GPU; models also unload after 15 idle minutes.
+
+[Service]
+# models.ini uses paths relative to this directory
+WorkingDirectory=@LLM_HOME@
+ExecStart=@LLM_HOME@/bin/llama-server --host 127.0.0.1 --port 8080 \
+  --models-preset @LLM_HOME@/models.ini --models-max 1 \
+  --sleep-idle-seconds 900 --api-key-file @LLM_HOME@/api-keys
+Restart=no
