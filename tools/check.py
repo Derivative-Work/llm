@@ -46,10 +46,11 @@ if args.model not in ids:
     sys.exit("model %r not on server" % args.model)
 
 # 1. plain generation (the first request loads the model)
-r, dt = chat([{"role": "user", "content": "Write a 12-line poem about a GPU that has to share."}], max_tokens=4000)
+# (thinking models can spend several thousand tokens before answering)
+r, dt = chat([{"role": "user", "content": "Write a 12-line poem about a GPU that has to share."}], max_tokens=16000)
 msg = r["choices"][0]["message"]
 print("\n[1] generation: %.1fs incl. load, %s" % (dt, speed(r)))
-print("    " + (msg.get("content") or "").strip().replace("\n", "\n    ")[:900])
+print("    " + ((msg.get("content") or "").strip() or "(no answer: thinking used the whole token budget)").replace("\n", "\n    ")[:900])
 
 # 2. two-step tool call
 tools = [{"type": "function", "function": {
