@@ -213,10 +213,12 @@ if (( CHECK )); then
   (( started )) && systemctl --user stop "$UNIT_NAME"
 fi
 
-cat <<EOF
-
-Done. Next:
-  systemctl --user start $UNIT_NAME      # serves on http://127.0.0.1:8080 (not enabled at boot)
-  source $HERE/claude-local.sh && claude-local
-  python3 -I tools/check.py qwen3.8-27b  # quick test of one model
-EOF
+echo
+echo "Done. Next:"
+if (( SERVICE )); then
+  echo "  systemctl --user start $UNIT_NAME      # serves on http://127.0.0.1:8080 (not enabled at boot)"
+else
+  echo "  ./setup.sh                             # without --no-service, to install the $UNIT_NAME unit"
+fi
+echo "  source $HERE/claude-local.sh && claude-local"
+echo "  python3 -I tools/check.py ${GROUPS_SEL[0]}   # quick test of one model"
