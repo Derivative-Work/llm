@@ -52,9 +52,9 @@ CUDA toolkit or Docker. Nothing is written outside this directory except the uni
 - `manifest.tsv`: every download, with size, sha256 and pinned URL.
 - `models.ini`: the server's model presets (paths relative to this directory). The server reads it only at
   startup: `systemctl --user restart llama-server` after editing.
-- `templates/qwen3.8-27b.jinja`: Qwen3.8's chat template with one change. `qwen3.8-27b.gguf.jinja` is the
-  original as embedded in the GGUF (Apache-2.0, from Qwen). `setup.sh` warns if the GGUF's template
-  stops matching it.
+- `templates/qwen3.8-27b.jinja`: Qwen3.8's chat template with one change, noted at its top.
+  `qwen3.8-27b.gguf.jinja` is the original as embedded in the GGUF. `setup.sh` warns if the GGUF's
+  template stops matching it.
 - `claude-local.sh`: the `claude-local` shell function.
 - `tools/check.py`: smoke test. `tools/gguf_template.py`: prints a GGUF's embedded chat template.
 
@@ -111,3 +111,11 @@ This VM is behind libvirt NAT, so tunnel from here: `ssh -R 8080:127.0.0.1:8080 
 uses `http://127.0.0.1:8080/v1` with `api: "openai-completions"`, the key from `api-keys`, model ids
 `qwen3.8-27b`, `glimmer-1.5` or `qwen4-35b-a3b`, `input: ["text", "image"]`, and a `contextWindow` no larger than the
 model's context above.
+
+## Licences
+
+- **Code:** [MIT](LICENSE).
+- **`templates/qwen3.8-27b*.jinja`:** Qwen3.8-27B's chat template, by the Qwen team, under the
+  [Apache License 2.0](LICENSES/Apache-2.0.txt). `qwen3.8-27b.jinja` is modified, as its header says.
+- **llama.cpp and the models** aren't in this repo: `setup.sh` downloads them from their publishers, and
+  each stays under its own licence.

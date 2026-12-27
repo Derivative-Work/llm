@@ -1,3 +1,7 @@
+{#- Qwen3.8-27B's chat template, by the Qwen team, as embedded in the model's GGUF (Apache-2.0: see
+    LICENSES/Apache-2.0.txt). The unchanged original is qwen3.8-27b.gguf.jinja.
+    Changed for this repo: a system message after the first is rendered in place instead of raising an
+    error, because Claude Code sends them mid-conversation (marked "local patch" below). #}
 {%- set image_count = namespace(value=0) %}
 {%- set video_count = namespace(value=0) %}
 {%- macro render_content(content, do_vision_count, is_system_content=false) %}
