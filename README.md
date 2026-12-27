@@ -11,7 +11,7 @@ time. It is tuned for a 32 GB RTX 5090 and serves Claude Code, OpenAI-compatible
 
 ## Set up
 
-    git clone <this repo> ~/llm && cd ~/llm
+    git clone https://github.com/Derivative-Work/llm.git ~/llm && cd ~/llm
     ./setup.sh                 # or: ./setup.sh --models qwen3.8-27b --check
 
 `setup.sh` is safe to re-run. It:
